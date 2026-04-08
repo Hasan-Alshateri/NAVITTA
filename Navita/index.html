@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NAVITTA — Luxury women's bags and shoes. Discover sophistication in every step.">
+  <title>NAVITTA — Luxury Bags &amp; Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👜%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo" data-i18n="logo">NAVITTA</a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#new-arrivals" data-i18n="nav-new-arrivals">New Arrivals</a>
+        <a href="bags.html" data-i18n="nav-bags">Bags</a>
+        <a href="shoes.html" data-i18n="nav-shoes">Shoes</a>
+        <a href="#collections" data-i18n="nav-collections">Collections</a>
+        <a href="#our-story" data-i18n="nav-our-story">Our Story</a>
+      </nav>
+
+      <div class="header-icons">
+        <button class="header-icon" id="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="header-icon lang-toggle" id="lang-toggle" aria-label="Toggle Language">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-label" data-i18n="lang-btn">عربي</span>
+        </button>
+        <button class="header-icon" id="cart-btn" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <a href="#new-arrivals" data-i18n="nav-new-arrivals">New Arrivals</a>
+      <a href="bags.html" data-i18n="nav-bags">Bags</a>
+      <a href="shoes.html" data-i18n="nav-shoes">Shoes</a>
+      <a href="#collections" data-i18n="nav-collections">Collections</a>
+      <a href="#our-story" data-i18n="nav-our-story">Our Story</a>
+    </nav>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <button class="search-close" id="search-close" aria-label="Close Search">
+      <svg viewBox="0 0 24 24" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" data-i18n-placeholder="search-placeholder" placeholder="Search NAVITTA..." autofocus>
+      </div>
+      <div class="search-suggestions">
+        <h4 data-i18n="search-popular">Popular Searches</h4>
+        <ul>
+          <li><a href="bags.html" data-i18n="nav-bags-link">Leather Tote Bags</a></li>
+          <li><a href="shoes.html" data-i18n="nav-shoes-link">Stiletto Heels</a></li>
+          <li><a href="#new-arrivals" data-i18n="search-spring">Spring Collection</a></li>
+          <li><a href="bags.html" data-i18n="search-crossbody">Crossbody Bags</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-split">
+      <div class="hero-text">
+        <span class="hero-eyebrow" data-i18n="hero-eyebrow">Spring / Summer 2026</span>
+        <h1 class="hero-title" data-i18n-html="hero-title">Sophistication<br>in every <em>step.</em></h1>
+        <p class="hero-subtitle" data-i18n="hero-subtitle">Discover our curated collection of luxury handbags and shoes — where timeless elegance meets contemporary craft.</p>
+        <div class="hero-cta">
+          <a href="#new-arrivals" class="btn btn-primary" data-i18n="hero-cta-primary">Shop Now</a>
+          <a href="#collections" class="btn-text" style="margin-left: 1.5rem;" id="hero-cta-text">
+            <span data-i18n="hero-cta-text">Explore Collections</span> <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/hero-bag.png" alt="NAVITTA Signature Leather Tote — Spring 2026 Collection">
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories-section">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="cat-eyebrow">Shop by Category</span>
+      <h2 class="section-title" data-i18n="cat-title">Find Your Style</h2>
+    </div>
+    <div class="categories-grid">
+      <a href="bags.html" class="category-card reveal" id="category-bags">
+        <img src="images/bag-2.png" alt="Luxury Bags Collection">
+        <div class="category-label">
+          <h3 data-i18n="cat-bags-h3">Bags</h3>
+          <span class="btn-text"><span data-i18n="cat-bags-cta">Shop Bags</span> <span class="arrow">→</span></span>
+        </div>
+      </a>
+      <a href="shoes.html" class="category-card reveal reveal-delay-1" id="category-shoes">
+        <img src="images/shoe-1.png" alt="Designer Shoes Collection">
+        <div class="category-label">
+          <h3 data-i18n="cat-shoes-h3">Shoes</h3>
+          <span class="btn-text"><span data-i18n="cat-shoes-cta">Shop Shoes</span> <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="products" id="new-arrivals">
+    <div class="section-header reveal">
+      <span class="section-eyebrow" data-i18n="arrivals-eyebrow">Just In</span>
+      <h2 class="section-title" data-i18n="arrivals-title">New Arrivals</h2>
+      <p class="section-description" data-i18n="arrivals-desc">The latest additions to our collection — crafted with precision, designed to inspire.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar reveal" id="filter-bar">
+      <button class="filter-btn active" data-filter="all" data-i18n="filter-all">All</button>
+      <button class="filter-btn" data-filter="bags" data-i18n="filter-bags">Bags</button>
+      <button class="filter-btn" data-filter="shoes" data-i18n="filter-shoes">Shoes</button>
+      <button class="filter-btn" data-filter="new" data-i18n="filter-new">New In</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid">
+
+      <!-- Product 1 — Bag -->
+      <div class="product-card reveal" data-category="bags" data-category-sub="new" data-link="bags.html" id="bag-p2">
+        <div class="product-image">
+          <img src="images/bag-1.png" alt="Ivory Crossbody Bag" loading="lazy">
+          <span class="product-badge" data-i18n="badge-new">New</span>
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p1-name">The Ivory Crossbody</h3>
+          <p class="product-category" data-i18n="p1-cat">Crossbody Bag</p>
+          <p class="product-desc" data-i18n="p1-desc">Hand-stitched full-grain leather with polished gold clasp. Day to evening perfection.</p>
+          <p class="product-price">$1,250</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#F5F0E8;" title="Ivory"></span>
+            <span class="color-dot" style="background:#1D1D1F;" title="Black"></span>
+            <span class="color-dot" style="background:#8B7355;" title="Cognac"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 — Bag -->
+      <div class="product-card reveal reveal-delay-1" data-category="bags" data-link="bags.html" id="bag-p3">
+        <div class="product-image">
+          <img src="images/bag-2.png" alt="Noir Chain Shoulder Bag" loading="lazy">
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p2-name">Noir Chain Shoulder</h3>
+          <p class="product-category" data-i18n="p2-cat">Shoulder Bag</p>
+          <p class="product-desc" data-i18n="p2-desc">Italian suede with 18k gold-plated chain. A timeless evening essential.</p>
+          <p class="product-price">$1,890</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#1D1D1F;" title="Jet Black"></span>
+            <span class="color-dot" style="background:#8B0000;" title="Deep Red"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 — Shoe -->
+      <div class="product-card reveal reveal-delay-2" data-category="shoes" data-category-sub="new" data-link="shoes.html" id="shoe-p1">
+        <div class="product-image">
+          <img src="images/shoe-1.png" alt="Classic Stiletto Pump" loading="lazy">
+          <span class="product-badge" data-i18n="badge-new">New</span>
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p3-name">Classic Stiletto Pump</h3>
+          <p class="product-category" data-i18n="p3-cat">High Heels</p>
+          <p class="product-desc" data-i18n="p3-desc">Handcrafted in Florence with 10cm stiletto heel and cushioned insole for all-day wear.</p>
+          <p class="product-price">$890</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#1D1D1F;" title="Black"></span>
+            <span class="color-dot" style="background:#D2B48C;" title="Nude"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 — Bag -->
+      <div class="product-card reveal" data-category="bags" data-link="bags.html" id="bag-p4">
+        <div class="product-image">
+          <img src="images/bag-3.png" alt="Rose Quilted Mini" loading="lazy">
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p4-name">Rose Quilted Mini</h3>
+          <p class="product-category" data-i18n="p4-cat">Mini Bag</p>
+          <p class="product-desc" data-i18n="p4-desc">Diamond-quilted lambskin with velvet lining. Compact and effortlessly chic.</p>
+          <p class="product-price">$980</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#D4A0A0;" title="Dusty Rose"></span>
+            <span class="color-dot" style="background:#F5F0E8;" title="Cream"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 — Shoe -->
+      <div class="product-card reveal reveal-delay-1" data-category="shoes" data-link="shoes.html" id="shoe-p2">
+        <div class="product-image">
+          <img src="images/shoe-2.png" alt="Nude Ankle Boot" loading="lazy">
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p5-name">The Nude Ankle Boot</h3>
+          <p class="product-category" data-i18n="p5-cat">Ankle Boots</p>
+          <p class="product-desc" data-i18n="p5-desc">Full-grain calf leather with stacked wooden heel. Italian-made for the modern woman.</p>
+          <p class="product-price">$1,120</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#D2B48C;" title="Nude"></span>
+            <span class="color-dot" style="background:#1D1D1F;" title="Black"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 — Bag -->
+      <div class="product-card reveal reveal-delay-2" data-category="bags" data-category-sub="new" data-link="bags.html" id="bag-p1">
+        <div class="product-image">
+          <img src="images/hero-bag.png" alt="Cognac Structured Tote" loading="lazy">
+          <span class="product-badge" data-i18n="badge-bestseller">Best Seller</span>
+          <button class="product-wishlist" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" data-i18n="p6-name">Cognac Structured Tote</h3>
+          <p class="product-category" data-i18n="p6-cat">Tote Bag</p>
+          <p class="product-desc" data-i18n="p6-desc">Vegetable-tanned leather with architectural silhouette. Fits a 13" laptop with room to spare.</p>
+          <p class="product-price">$2,150</p>
+          <div class="product-colors">
+            <span class="color-dot" style="background:#8B7355;" title="Cognac"></span>
+            <span class="color-dot" style="background:#1D1D1F;" title="Black"></span>
+            <span class="color-dot" style="background:#800020;" title="Burgundy"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDITORIAL -->
+  <section class="editorial" id="collections">
+    <div class="editorial-banner reveal">
+      <div class="editorial-card">
+        <div class="editorial-bg"></div>
+        <div class="editorial-pattern"></div>
+        <div class="editorial-content">
+          <span class="section-eyebrow" data-i18n="editorial-eyebrow">Exclusive Collection</span>
+          <h2 class="section-title" data-i18n-html="editorial-title">The Art of<br>Understated Luxury</h2>
+          <p class="section-description" data-i18n="editorial-desc">Each piece in our Spring 2026 collection is hand-finished using centuries-old techniques and the finest materials sourced from Italian artisans.</p>
+          <a href="#new-arrivals" class="btn btn-light" data-i18n="editorial-cta">View the Collection</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="feature-title" data-i18n="features-auth-title">Authenticated</h3>
+        <p class="feature-desc" data-i18n="features-auth-desc">Every product comes with a certificate of authenticity</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3 class="feature-title" data-i18n="features-ship-title">Free Shipping</h3>
+        <p class="feature-desc" data-i18n="features-ship-desc">Complimentary worldwide shipping on all orders</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <h3 class="feature-title" data-i18n="features-return-title">Easy Returns</h3>
+        <p class="feature-desc" data-i18n="features-return-desc">30-day hassle-free returns and exchanges</p>
+      </div>
+      <div class="feature-item reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="feature-title" data-i18n="features-craft-title">Crafted with Love</h3>
+        <p class="feature-desc" data-i18n="features-craft-desc">Handmade by master artisans in Italy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story" id="our-story">
+    <div class="story-grid">
+      <div class="story-image reveal">
+        <img src="images/bag-1.png" alt="NAVITTA — Our Story" style="object-fit:contain;background:#F5F5F7;padding:2rem;">
+      </div>
+      <div class="story-content reveal reveal-delay-1">
+        <span class="section-eyebrow" data-i18n="story-eyebrow">Our Story</span>
+        <h2 class="section-title" data-i18n-html="story-title">Where Elegance<br>Meets Purpose</h2>
+        <p class="story-text" data-i18n="story-p1">Founded in 2020, NAVITTA was born from a simple belief: that luxury should be accessible, sustainable, and timeless. Our founders traveled across Italy, meeting master craftsmen whose families have shaped leather for generations.</p>
+        <p class="story-text" data-i18n="story-p2">Every NAVITTA piece tells a story — from the hand-selected hides to the final stitch. We don't follow trends. We create the pieces you'll carry for decades.</p>
+        <a href="#" class="btn btn-secondary" data-i18n="story-cta">Read Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner reveal">
+      <span class="section-eyebrow" data-i18n="newsletter-eyebrow">Stay Connected</span>
+      <h2 class="section-title" data-i18n="newsletter-title">Join the NAVITTA World</h2>
+      <p class="section-description" data-i18n="newsletter-desc">Be the first to discover new arrivals, exclusive collections, and stories from our atelier.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" data-i18n-placeholder="newsletter-placeholder" placeholder="Enter your email address" required id="newsletter-email">
+        <button type="submit" data-i18n="newsletter-btn">Subscribe</button>
+      </form>
+      <p class="newsletter-note" data-i18n="newsletter-note">By subscribing, you agree to our Privacy Policy. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" data-i18n="logo">NAVITTA</a>
+          <p data-i18n="footer-brand-desc">Luxury bags and shoes crafted with timeless Italian artistry. Sophistication in every step.</p>
+          <div class="footer-social">
+            <!-- Snapchat -->
+            <a href="#" class="social-link" aria-label="Snapchat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-3.2 0-5 2.2-5 5v.5c-.5.1-1.5.4-2 1.1-.3.5-.1 1.4.8 1.6-.2.5-.6 1.3-1.3 1.8-.3.2-.5.6-.2.9.6.5 2.1.8 3.7.9.4.5 1 .7 1.5 1C8.2 15.6 6 17 5 17.5c-.4.2-.4.8.1.9 1.4.3 3.6.6 4.5 1.9.3.4.8.7 2.4.7s2.1-.3 2.4-.7c.9-1.3 3.1-1.6 4.5-1.9.5-.1.5-.7.1-.9-1-.5-3.2-1.9-4.5-2.7.5-.3 1.1-.5 1.5-1 1.6-.1 3.1-.4 3.7-.9.3-.3.1-.7-.2-.9-.7-.5-1.1-1.3-1.3-1.8.9-.2 1.1-1.1.8-1.6-.5-.7-1.5-1-2-1.1V7C17 4.2 15.2 2 12 2z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.07a8.16 8.16 0 0 0 4.77 1.52V7.14a4.85 4.85 0 0 1-1-.45z"/></svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="#" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378L2 21l1.395-5.088a9.863 9.863 0 0 1-1.416-5.182C1.98 5.285 6.256 1 11.548 1c2.57 0 4.98.999 6.797 2.812a9.503 9.503 0 0 1 2.812 6.786c-.003 5.292-4.278 9.579-9.106 9.579"/></svg>
+            </a>
+            <!-- Help -->
+            <a href="#" class="social-link" aria-label="Help & Support">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-shop">Shop</h4>
+          <ul>
+            <li><a href="#new-arrivals" data-i18n="nav-new-arrivals">New Arrivals</a></li>
+            <li><a href="bags.html" data-i18n="nav-bags">Bags</a></li>
+            <li><a href="shoes.html" data-i18n="nav-shoes">Shoes</a></li>
+            <li><a href="#collections" data-i18n="nav-collections">Collections</a></li>
+            <li><a href="#" data-i18n="footer-gift-cards">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-company">Company</h4>
+          <ul>
+            <li><a href="#our-story" data-i18n="nav-our-story">Our Story</a></li>
+            <li><a href="#" data-i18n="footer-sustainability">Sustainability</a></li>
+            <li><a href="#" data-i18n="footer-careers">Careers</a></li>
+            <li><a href="#" data-i18n="footer-press">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer-support">Support</h4>
+          <ul>
+            <li><a href="#" data-i18n="footer-contact">Contact Us</a></li>
+            <li><a href="#" data-i18n="footer-size-guide">Size Guide</a></li>
+            <li><a href="#" data-i18n="footer-shipping">Shipping &amp; Returns</a></li>
+            <li><a href="#" data-i18n="footer-faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer-copyright">© 2026 NAVITTA. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#" data-i18n="footer-privacy">Privacy Policy</a>
+          <a href="#" data-i18n="footer-terms">Terms of Service</a>
+          <a href="#" data-i18n="footer-cookies">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-message">Added to bag</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

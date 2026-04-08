@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NAVITTA — Luxury product details.">
+  <title>Product — NAVITTA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👜%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Product Custom Styles */
+    .product-page { padding: 8rem 5% 5rem; display: flex; gap: 4rem; max-width: 1400px; margin: 0 auto; min-height: 80vh; }
+    .product-gallery { flex: 1; display: flex; flex-direction: column; gap: 1rem; }
+    .product-gallery-main { background: #F5F5F7; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 3rem; position: relative; }
+    .product-gallery-main img { max-width: 100%; max-height: 600px; object-fit: contain; transition: opacity 0.2s ease; }
+    
+    .product-details { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+    .pd-breadcrumb { font-size: 0.85rem; color: #666; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+    .pd-breadcrumb a { color: inherit; text-decoration: none; }
+    .pd-breadcrumb a:hover { color: var(--jet-black); }
+    .pd-title { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 500; color: var(--jet-black); line-height: 1.1; margin-top: 0.5rem; }
+    .pd-price { font-size: 1.5rem; font-weight: 400; color: var(--jet-black); }
+    .pd-desc { font-size: 1rem; color: #555; line-height: 1.6; margin-top: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eaeaea; }
+    
+    .pd-option-group { margin-top: 1rem; }
+    .pd-option-label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem; display: block; color: var(--jet-black); }
+    
+    .pd-colors { display: flex; gap: 1rem; }
+    .pd-color-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; outline: none; padding: 3px; background-clip: content-box; transition: transform 0.2s; position: relative; }
+    .pd-color-btn:hover { transform: scale(1.1); }
+    .pd-color-btn.active { border-color: var(--jet-black); }
+    .pd-color-name { font-size: 0.8rem; color: #666; margin-top: 0.5rem; display: block; }
+
+    .pd-sizes { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .pd-size-btn { border: 1px solid #ddd; background: none; padding: 0.8rem 1.5rem; font-size: 0.95rem; font-weight: 500; color: #333; cursor: pointer; transition: all 0.2s ease; border-radius: 4px; }
+    .pd-size-btn:hover { border-color: var(--jet-black); }
+    .pd-size-btn.active { background: var(--jet-black); color: var(--white); border-color: var(--jet-black); }
+
+    .pd-add-btn { background: var(--jet-black); color: var(--white); border: none; padding: 1.2rem; font-size: 1.1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; margin-top: 2rem; border-radius: 4px; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
+    .pd-add-btn:hover:not(:disabled) { background: #333; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .pd-add-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+    
+    /* Post Add Modal */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 2000; }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .cart-modal { background: var(--white); padding: 3rem; border-radius: 12px; text-align: center; max-width: 450px; width: 90%; transform: translateY(20px); transition: transform 0.3s; }
+    .modal-overlay.active .cart-modal { transform: translateY(0); }
+    .cart-modal-icon { width: 60px; height: 60px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: #2e7d32; }
+    .cart-modal h3 { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .cart-modal p { color: #666; margin-bottom: 2rem; }
+    .cart-modal-actions { display: flex; flex-direction: column; gap: 1rem; }
+    
+    @media (max-width: 900px) {
+      .product-page { flex-direction: column; padding-top: 6rem; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" id="logo">NAVITTA</a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#new-arrivals">New Arrivals</a>
+        <a href="bags.html">Bags</a>
+        <a href="shoes.html">Shoes</a>
+        <a href="index.html#collections">Collections</a>
+        <a href="index.html#our-story">Our Story</a>
+      </nav>
+      <div class="header-icons">
+        <button class="header-icon lang-toggle" id="lang-toggle" aria-label="Toggle Language">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-label">عربي</span>
+        </button>
+        <button class="header-icon" id="cart-btn" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <a href="index.html#new-arrivals">New Arrivals</a>
+      <a href="bags.html">Bags</a>
+      <a href="shoes.html">Shoes</a>
+      <a href="index.html#collections">Collections</a>
+      <a href="index.html#our-story">Our Story</a>
+    </nav>
+  </div>
+
+  <!-- PRODUCT PAGE -->
+  <section class="product-page" id="product-container" style="display:none;">
+    
+    <div class="product-gallery">
+      <div class="product-gallery-main" style="position: relative;">
+        <img id="pd-main-img" src="" alt="Product Image">
+        <!-- Color overlay for dynamic tinting -->
+        <div id="pd-color-overlay" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:color; opacity:0; transition: all 0.3s ease;"></div>
+      </div>
+    </div>
+    
+    <div class="product-details">
+      <div class="pd-breadcrumb" id="pd-breadcrumb">
+        <a href="index.html">Home</a> <span class="arrow">/</span> <a href="#" id="pd-cat-link">Category</a> <span class="arrow">/</span> <span id="pd-current-name">Product</span>
+      </div>
+      
+      <h1 class="pd-title" id="pd-title">Product Name</h1>
+      <div class="pd-price" id="pd-price">$0</div>
+      
+      <p class="pd-desc" id="pd-desc">Product description goes here.</p>
+      
+      <div class="pd-option-group">
+        <span class="pd-option-label" id="lbl-color">Color <span style="color:#e74c3c">*</span></span>
+        <div class="pd-colors" id="pd-colors">
+          <!-- Dynamic Colors -->
+        </div>
+        <span class="pd-color-name" id="selected-color-name"></span>
+      </div>
+      
+      <div class="pd-option-group" id="size-group" style="display: none;">
+        <span class="pd-option-label" id="lbl-size">Size <span style="color:#e74c3c">*</span></span>
+        <div class="pd-sizes" id="pd-sizes">
+          <!-- Dynamic Sizes -->
+        </div>
+      </div>
+      
+      <!-- Initially disabled until options selected -->
+      <button class="pd-add-btn" id="pd-add-to-bag" disabled>
+        <span id="txt-add-bag">Select Options First</span>
+      </button>
+    </div>
+    
+  </section>
+
+  <!-- Not Found Message -->
+  <section id="not-found" style="display:none; text-align:center; padding: 10rem 2rem;">
+    <h2 style="font-family: var(--font-serif); font-size:2rem; margin-bottom:1rem;" id="nf-title">Product Not Found</h2>
+    <a href="index.html" class="btn btn-primary" id="nf-home">Return Home</a>
+  </section>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cart-modal-overlay">
+    <div class="cart-modal">
+      <div class="cart-modal-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      </div>
+      <h3 id="modal-title">Added to Bag successfully!</h3>
+      <p id="modal-desc">What would you like to do next?</p>
+      <div class="cart-modal-actions">
+        <button class="btn btn-primary" id="btn-checkout" style="width:100%;">Proceed to Checkout</button>
+        <button class="btn btn-secondary" id="btn-continue" style="width:100%; background: none; border: 1px solid var(--jet-black); color: var(--jet-black);">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer" style="margin-top: 5rem;">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p class="footer-copyright">© 2026 NAVITTA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
